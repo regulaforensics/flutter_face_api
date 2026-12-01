@@ -13,6 +13,10 @@ class MatchFacesResponse {
   String? get tag => _tag;
   String? _tag;
 
+  /// Transaction identifier.
+  String? get transactionId => _transactionId;
+  String? _transactionId;
+
   /// The error describes a failed match faces request and contains [MatchFacesErrorCode] codes.
   MatchFacesException? get error => _error;
   MatchFacesException? _error;
@@ -30,6 +34,7 @@ class MatchFacesResponse {
       result._detections.add(MatchFacesDetection.fromJson(item)!);
     }
     result._tag = jsonObject["tag"];
+    result._transactionId = jsonObject["transactionId"];
     result._error = MatchFacesException.fromJson(jsonObject["error"]);
 
     return result;
@@ -40,6 +45,7 @@ class MatchFacesResponse {
         "results": results.map((e) => e.toJson()).toList(),
         "detections": detections.map((e) => e.toJson()).toList(),
         "tag": tag,
+        "transactionId": transactionId,
         "error": error?.toJson(),
       }.clearNulls();
 }

@@ -72,20 +72,28 @@ enum LivenessErrorCode {
   /// Processing finished by bad frame size.
   BAD_FRAME_SIZE(12),
 
+  /// Processing finished because multiple faces were detected.
+  MULTIPLE_FACES_DETECTED(13),
+
   /// Application context is null.
   ///
   /// Android only.
-  CONTEXT_IS_NULL(13),
+  CONTEXT_IS_NULL(100),
 
   /// Liveness process already in progress.
   ///
   /// Android only.
-  IN_PROGRESS_ALREADY(14),
+  IN_PROGRESS_ALREADY(101),
 
   /// The camera on the current device doesn't support zoom change.
   ///
   /// Android only.
-  ZOOM_NOT_SUPPORTED(15);
+  ZOOM_NOT_SUPPORTED(102),
+
+  /// USB camera library is missing.
+  ///
+  /// Android only.
+  USB_LIBRARY_MISSING(103);
 
   const LivenessErrorCode(this.value);
   final int value;

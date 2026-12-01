@@ -70,7 +70,12 @@ class Tests: XCTestCase {
     // face_capture
     
     func test_faceCaptureConfig() {
-        compare("faceCaptureConfig", FaceCaptureConfiguration.decode, FaceCaptureConfiguration.encode, omit: ["cameraPositionAndroid", "screenOrientation"])
+        compare("faceCaptureConfig", FaceCaptureConfiguration.decode, FaceCaptureConfiguration.encode, omit:[
+            "cameraPositionAndroid",
+            "screenOrientation",
+            "usbCamera",
+            "usbCameraMirrorPreview",
+        ])
     }
     
     func test_faceCaptureImage() {
@@ -87,6 +92,8 @@ class Tests: XCTestCase {
         compare("livenessConfig", LivenessConfiguration.decode, LivenessConfiguration.encode, omit: [
             "cameraPositionAndroid",
             "screenOrientation",
+            "usbCamera",
+            "usbCameraMirrorPreview",
         ])
     }
     
@@ -94,6 +101,8 @@ class Tests: XCTestCase {
         compare("enrollmentConfig", EnrollmentConfiguration.decode2, EnrollmentConfiguration.encode2, omit: [
             "cameraPositionAndroid",
             "screenOrientation",
+            "usbCamera",
+            "usbCameraMirrorPreview",
             "person",
             "searchFilter",
         ])
@@ -103,6 +112,8 @@ class Tests: XCTestCase {
         compare("verificationConfig", VerificationConfiguration.decode2, VerificationConfiguration.encode2, omit: [
             "cameraPositionAndroid",
             "screenOrientation",
+            "usbCamera",
+            "usbCameraMirrorPreview",
         ])
     }
     

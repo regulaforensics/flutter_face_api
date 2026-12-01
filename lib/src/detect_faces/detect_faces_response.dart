@@ -10,6 +10,10 @@ class DetectFacesResponse {
   DetectFacesScenario? get scenario => _scenario;
   DetectFacesScenario? _scenario;
 
+  /// Transaction identifier.
+  String? get transactionId => _transactionId;
+  String? _transactionId;
+
   DetectFacesException? get error => _error;
   DetectFacesException? _error;
 
@@ -28,6 +32,7 @@ class DetectFacesResponse {
       }
     }
     result._scenario = DetectFacesScenario.getByValue(jsonObject["scenario"]);
+    result._transactionId = jsonObject["transactionId"];
     result._error = DetectFacesException.fromJson(jsonObject["error"]);
 
     return result;
@@ -38,6 +43,7 @@ class DetectFacesResponse {
         "detection": detection?.toJson(),
         "allDetections": allDetections?.map((e) => e.toJson()).toList(),
         "scenario": scenario?.value,
+        "transactionId": transactionId,
         "error": error?.toJson(),
       }.clearNulls();
 }

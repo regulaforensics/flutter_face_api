@@ -3,7 +3,13 @@ part of "../../flutter_face_api.dart";
 enum ScreenOrientation {
   PORTRAIT(0),
 
-  LANDSCAPE(1);
+  LANDSCAPE(1),
+
+  /// Android only.
+  REVERSE_PORTRAIT(2),
+
+  /// Android only.
+  REVERSE_LANDSCAPE(3);
 
   const ScreenOrientation(this.value);
   final int value;

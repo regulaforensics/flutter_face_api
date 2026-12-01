@@ -39,6 +39,12 @@ class LivenessConfig {
   /// Prevents screenshots and screen recording while FaceCapture camera screen is displayed. Defaults to `false`.
   bool preventScreenRecording;
 
+  /// Android only. Defaults to `false`.
+  bool usbCamera;
+
+  /// Android only. Defaults to `true`.
+  bool usbCameraMirrorPreview;
+
   /// The number of attempts to pass the Liveness before completing with error. Defaults to `0`.
   /// When set to `0`  the Liveness will always ask to retry on error.
   int attemptsCount;
@@ -69,6 +75,8 @@ class LivenessConfig {
     List<ScreenOrientation> screenOrientation = const [ScreenOrientation.PORTRAIT],
     bool locationTrackingEnabled = true,
     bool preventScreenRecording = false,
+    bool usbCamera = false,
+    bool usbCameraMirrorPreview = true,
     int attemptsCount = 0,
     RecordingProcess recordingProcess = RecordingProcess.ASYNCHRONOUS_UPLOAD,
     LivenessType livenessType = LivenessType.ACTIVE,
@@ -85,6 +93,8 @@ class LivenessConfig {
         screenOrientation = screenOrientation,
         locationTrackingEnabled = locationTrackingEnabled,
         preventScreenRecording = preventScreenRecording,
+        usbCamera = usbCamera,
+        usbCameraMirrorPreview = usbCameraMirrorPreview,
         attemptsCount = attemptsCount,
         recordingProcess = recordingProcess,
         livenessType = livenessType,
@@ -107,6 +117,8 @@ class LivenessConfig {
     result.screenOrientation = ScreenOrientation.fromIntList(jsonObject["screenOrientation"])!;
     result.locationTrackingEnabled = jsonObject["locationTrackingEnabled"];
     result.preventScreenRecording = jsonObject["preventScreenRecording"];
+    result.usbCamera = jsonObject["usbCamera"];
+    result.usbCameraMirrorPreview = jsonObject["usbCameraMirrorPreview"];
     result.attemptsCount = jsonObject["attemptsCount"];
     result.recordingProcess = RecordingProcess.getByValue(jsonObject["recordingProcess"])!;
     result.livenessType = LivenessType.getByValue(jsonObject["livenessType"])!;
@@ -129,6 +141,8 @@ class LivenessConfig {
         "screenOrientation": screenOrientation.map((e) => e.value).toList(),
         "locationTrackingEnabled": locationTrackingEnabled,
         "preventScreenRecording": preventScreenRecording,
+        "usbCamera": usbCamera,
+        "usbCameraMirrorPreview": usbCameraMirrorPreview,
         "attemptsCount": attemptsCount,
         "recordingProcess": recordingProcess.value,
         "livenessType": livenessType.value,

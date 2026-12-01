@@ -34,8 +34,20 @@ enum FaceCaptureErrorCode {
   SESSION_START_FAILED(3),
   CAMERA_NOT_AVAILABLE(4),
   CAMERA_NO_PERMISSION(5),
-  IN_PROGRESS_ALREADY(6),
-  CONTEXT_IS_NULL(7);
+
+  /// Processing failed - multiple faces detected.
+  MULTIPLE_FACES_DETECTED(6),
+
+  /// Android only.
+  IN_PROGRESS_ALREADY(100),
+
+  /// Android only.
+  CONTEXT_IS_NULL(101),
+
+  /// USB camera library is missing.
+  ///
+  /// Android only.
+  USB_LIBRARY_MISSING(102);
 
   const FaceCaptureErrorCode(this.value);
   final int value;

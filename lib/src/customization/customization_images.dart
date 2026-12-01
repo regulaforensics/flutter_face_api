@@ -109,6 +109,12 @@ class CustomizationImages {
     _set({"retryScreenHintCovering": _dataToBase64(val)});
   }
 
+  ByteData? _retryScreenHintRejectMultipleFaces;
+  set retryScreenHintRejectMultipleFaces(ByteData val) {
+    _retryScreenHintRejectMultipleFaces = val;
+    _set({"retryScreenHintRejectMultipleFaces": _dataToBase64(val)});
+  }
+
   ByteData? _processingScreenCloseButton;
   set processingScreenCloseButton(ByteData val) {
     _processingScreenCloseButton = val;
@@ -144,6 +150,7 @@ class CustomizationImages {
     result._retryScreenHintChangeBackground = _dataFromBase64(jsonObject["retryScreenHintChangeBackground"])!;
     result._retryScreenHintFaceOcclusions = _dataFromBase64(jsonObject["retryScreenHintFaceOcclusions"])!;
     result._retryScreenHintCovering = _dataFromBase64(jsonObject["retryScreenHintCovering"])!;
+    result._retryScreenHintRejectMultipleFaces = _dataFromBase64(jsonObject["retryScreenHintRejectMultipleFaces"])!;
     result._processingScreenCloseButton = _dataFromBase64(jsonObject["processingScreenCloseButton"])!;
     result._successScreenImage = _dataFromBase64(jsonObject["successScreenImage"])!;
 
@@ -170,6 +177,7 @@ class CustomizationImages {
         "retryScreenHintChangeBackground": _dataToBase64(_retryScreenHintChangeBackground),
         "retryScreenHintFaceOcclusions": _dataToBase64(_retryScreenHintFaceOcclusions),
         "retryScreenHintCovering": _dataToBase64(_retryScreenHintCovering),
+        "retryScreenHintRejectMultipleFaces": _dataToBase64(_retryScreenHintRejectMultipleFaces),
         "processingScreenCloseButton": _dataToBase64(_processingScreenCloseButton),
         "successScreenImage": _dataToBase64(_successScreenImage),
       }.clearNulls();

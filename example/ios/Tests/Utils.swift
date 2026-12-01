@@ -6,7 +6,7 @@ func compare<T>(_ name: String,
                 omit: [String] = []
 ) {
     compareSingle(name, decode, encode, omit)
-    compareSingle(name + "Nullable", decode, encode, omit)
+    if jsonExists(name + "Nullable") { compareSingle(name + "Nullable", decode, encode, omit) }
 }
 
 func compareSingle<T>(_ name: String,
@@ -19,7 +19,7 @@ func compareSingle<T>(_ name: String,
         var actual = encode(decode(expected)!)()!
         actual = removeNulls(prepare(actual, omit))
         XCTAssertEqual(expected as NSDictionary, actual as NSDictionary)
-    } catch { }
+    } catch { XCTFail(String(describing: error)) }
 }
 
 func prepare(_ input: [String: Any], _ omit: [String]) -> [String: Any] {
@@ -85,13 +85,12 @@ func removeNulls(_ input: Array<Any>) -> Array<Any> {
     return result
 }
 
-func readJSONFile(_ name: String) throws -> [String: Any] {
-    do {
-        let path = Bundle(for: Tests.self).path(forResource: "json/" + name, ofType: "json")
-        if path == nil { throw "file not found" }
-        let data = try String(contentsOfFile: path!).data(using: .utf8)!
-        return try JSONSerialization.jsonObject(with: data, options: .mutableLeaves) as! [String: Any]
-    } catch { throw(error) }
+func jsonExists(_ name: String) -> Bool {
+    return Bundle(for: Tests.self).url(forResource: "json/" + name, withExtension: "json") != nil
 }
 
-extension String: Error {}
+func readJSONFile(_ name: String) throws -> [String: Any] {
+    guard let url = Bundle(for: Tests.self).url(forResource: "json/" + name, withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
+    let data = try Data(contentsOf: url)
+    return try JSONSerialization.jsonObject(with: data, options: .mutableLeaves) as! [String: Any]
+}

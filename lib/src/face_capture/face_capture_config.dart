@@ -20,8 +20,17 @@ class FaceCaptureConfig {
   /// Prevents screenshots and screen recording while FaceCapture camera screen is displayed. Defaults to `false`.
   bool preventScreenRecording;
 
+  /// Android only. Defaults to `false`.
+  bool usbCamera;
+
+  /// Android only. Defaults to `true`.
+  bool usbCameraMirrorPreview;
+
   /// Android only.
   int? cameraPositionAndroid;
+
+  /// Only single face in frame required. Defaults to `false`.
+  bool rejectMultipleFaces;
 
   /// IOS only.
   CameraPosition cameraPositionIOS;
@@ -42,6 +51,9 @@ class FaceCaptureConfig {
     bool detectOcclusion = true,
     bool showFaceAnimation = true,
     bool preventScreenRecording = false,
+    bool usbCamera = false,
+    bool usbCameraMirrorPreview = true,
+    bool rejectMultipleFaces = false,
     int? cameraPositionAndroid,
     CameraPosition cameraPositionIOS = CameraPosition.FRONT,
     List<ScreenOrientation> screenOrientation = const [ScreenOrientation.PORTRAIT],
@@ -55,6 +67,9 @@ class FaceCaptureConfig {
         detectOcclusion = detectOcclusion,
         showFaceAnimation = showFaceAnimation,
         preventScreenRecording = preventScreenRecording,
+        usbCamera = usbCamera,
+        usbCameraMirrorPreview = usbCameraMirrorPreview,
+        rejectMultipleFaces = rejectMultipleFaces,
         cameraPositionAndroid = cameraPositionAndroid,
         cameraPositionIOS = cameraPositionIOS,
         screenOrientation = screenOrientation,
@@ -74,6 +89,9 @@ class FaceCaptureConfig {
     result.detectOcclusion = jsonObject["detectOcclusion"];
     result.showFaceAnimation = jsonObject["showFaceAnimation"];
     result.preventScreenRecording = jsonObject["preventScreenRecording"];
+    result.usbCamera = jsonObject["usbCamera"];
+    result.usbCameraMirrorPreview = jsonObject["usbCameraMirrorPreview"];
+    result.rejectMultipleFaces = jsonObject["rejectMultipleFaces"];
     result.cameraPositionAndroid = jsonObject["cameraPositionAndroid"];
     result.cameraPositionIOS = CameraPosition.getByValue(jsonObject["cameraPositionIOS"])!;
     result.screenOrientation = ScreenOrientation.fromIntList(jsonObject["screenOrientation"])!;
@@ -93,6 +111,9 @@ class FaceCaptureConfig {
         "detectOcclusion": detectOcclusion,
         "showFaceAnimation": showFaceAnimation,
         "preventScreenRecording": preventScreenRecording,
+        "usbCamera": usbCamera,
+        "usbCameraMirrorPreview": usbCameraMirrorPreview,
+        "rejectMultipleFaces": rejectMultipleFaces,
         "cameraPositionAndroid": cameraPositionAndroid,
         "cameraPositionIOS": cameraPositionIOS.value,
         "screenOrientation": screenOrientation.map((e) => e.value).toList(),
