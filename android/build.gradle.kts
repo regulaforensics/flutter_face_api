@@ -57,7 +57,7 @@ extensions.configure<KotlinAndroidProjectExtension> {
 }
 
 dependencies {
-    implementation("com.regula.face:api:8.5.5794") {
+    implementation("com.regula.face:api:8.5.5839") {
         isTransitive = true
     }
 
